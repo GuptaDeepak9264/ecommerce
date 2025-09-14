@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NeoKart — Modern Dark E-commerce</title>
+
+  <!-- Bootstrap & icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="nk-dark">
+
+  <!-- Toast container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index:12000">
+    <div id="nk-toast-container"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark nk-nav shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+       
+  <img src="assets/logo.png" alt="Neokart Logo" 
+       style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; display: block;">
+</div>
+
+
+        <span class="fw-bold">NeoKart</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nkNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nkNav">
+        <form class="mx-auto d-flex search-form" role="search" id="globalSearchForm">
+          <input id="globalSearchInput" class="form-control form-control-lg me-2" placeholder="Search for products, brands and more" />
+          <button class="btn nk-btn" type="submit">Search</button>
+        </form>
+
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item me-2"><a class="nav-link" href="pages/login.html"><i class="bi bi-person-circle"></i> Login</a></li>
+          <li class="nav-item me-2"><a class="nav-link" href="pages/cart.html"><i class="bi bi-cart3"></i> Cart <span id="nav-cart-count" class="badge bg-light text-dark">0</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO (BIG) -->
+  <header class="hero-section">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="hero-slide" style="background-image:url('https://picsum.photos/1400/500?shop1')">
+            <div class="hero-content container">
+              <h1>Best deals on top brands — Neokart</h1>
+              <p>Curated offers. Fast delivery. Hassle-free returns.</p>
+              <a href="pages/products.html" class="btn nk-cta">Shop Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="hero-slide" style="background-image:url('https://picsum.photos/1400/500?shop2')">
+            <div class="hero-content container">
+              <h1>New arrivals — tech & fashion</h1>
+              <p>Fresh drops, exclusive deals. Limited time only.</p>
+              <a href="pages/products.html" class="btn nk-cta">Explore</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- CATEGORY GRID -->
+    <section class="container py-5">
+      <h2 class="section-title">Top Categories</h2>
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <a class="cat-card" href="pages/products.html?cat=mobiles">
+            <img src="https://media.istockphoto.com/id/1416168804/photo/blank-screen-smartphone-with-tilt-view-isolated-on-white-background-with-clipping-path.webp?a=1&b=1&s=612x612&w=0&k=20&c=eg47zE8eppdqagub-FolGobES-RSHbqh4pg-tdyhR9M=" alt="Mobiles">
+            <div class="cat-title">Mobiles</div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="cat-card" href="pages/products.html?cat=electronics">
+            <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8ZWxlY3Ryb25pY3N8ZW58MHx8MHx8fDA%3D" alt="Electronics">
+            <div class="cat-title">Electronics</div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="cat-card" href="pages/products.html?cat=fashion">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGZhc2hpb258ZW58MHx8MHx8fDA%3D" alt="Fashion">
+            <div class="cat-title">Fashion</div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="cat-card" href="pages/products.html?cat=home">
+            <img src="assets/logo.png" alt="Home">
+            <div class="cat-title">Home</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEALS HORIZONTAL SLIDER -->
+    <section class="bg-panel py-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="section-title">Deals of the Day</h3>
+          <a href="pages/products.html" class="link-light small">See all deals →</a>
+        </div>
+        <div class="deal-row overflow-auto d-flex gap-3 py-2" id="dealsRow">
+          <!-- JS will render cards here too -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TRENDING GRID -->
+    <section class="container py-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="section-title">Trending Right Now</h3>
+        <a href="pages/products.html" class="link-light small">View all</a>
+      </div>
+      <div class="row g-4" id="trendingGrid">
+        <!-- JS will populate -->
+      </div>
+    </section>
+
+    <!-- FEATURED SHOWCASES (Electronics & Fashion) -->
+    <section class="bg-panel py-5">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <div class="showcase-card">
+              <h4>Electronics Spotlight</h4>
+              <p>Smart devices with great discounts and EMI options.</p>
+              <a href="pages/products.html?cat=electronics" class="btn nk-outline">Shop Electronics</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3" id="electronicsMiniGrid">
+              <!-- JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container py-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6 order-lg-2">
+          <div class="showcase-card">
+            <h4>Fashion Picks</h4>
+            <p>Trend-forward clothing and accessories.</p>
+            <a href="pages/products.html?cat=fashion" class="btn nk-outline">Shop Fashion</a>
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <div class="row g-3" id="fashionMiniGrid">
+            <!-- JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LONG FOOTER CONTENT (makes page long) -->
+    <section class="container py-5">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>About NeoKart</h5>
+          <p class="muted">NeoKart is a demo e-commerce UI built for learning. Replace data & images for production.</p>
+        </div>
+        <div class="col-md-2">
+          <h6>Company</h6>
+          <ul class="footer-links">
+            <li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <h6>Help</h6>
+          <ul class="footer-links">
+            <li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Payment</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6>Follow us</h6>
+          <div class="d-flex gap-2 mt-2">
+            <a class="social" href="#"><i class="bi bi-facebook"></i></a>
+            <a class="social" href="#"><i class="bi bi-instagram"></i></a>
+            <a class="social" href="#"><i class="bi bi-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center muted mt-4">© 2025 NeoKart • Demo site</div>
+    </section>
+
+  </main>
+
+  <!-- Bootstrap + app -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
